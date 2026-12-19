@@ -2,7 +2,7 @@ import { createResponder } from "#base";
 import { db } from "#database";
 import { moderation } from "#functions";
 import { menus } from "#menus";
-import { emitResponder, ResponderType } from "@constatic/base";
+import { ResponderType } from "@constatic/base";
 import { z } from "zod";
 
 createResponder({
@@ -10,7 +10,7 @@ createResponder({
     types: [ResponderType.Button, ResponderType.StringSelect, ResponderType.ModalComponent],
     cache: "cached",
     parse: z.object({
-        menu: z.enum(["main", "punish", "rules", "history"]),
+        menu: z.enum(["main", "punish", "rules"]),
     }).parse,
     async run(interaction, { menu }) {
         const { guild, member } = interaction;
@@ -33,11 +33,6 @@ createResponder({
                 const canManage = member.permissions.has(moderation.settingsPermission);
 
                 await interaction.editReply(menus.moderation.rules(rules, canManage));
-                return;
-            }
-
-            case "history": {
-                emitResponder("/moderation/history/0", interaction);
                 return;
             }
         }

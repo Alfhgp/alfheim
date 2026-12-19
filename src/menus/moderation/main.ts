@@ -24,7 +24,7 @@ export function moderationMainMenu<R>(guildName: string): R {
         ),
         createSection(
             brBuilder(`### ${icon.logs} Histórico`, "-# Registros de punição dos membros"),
-            areaButton("history"),
+            areaButton("history/0"),
         ),
     );
 
