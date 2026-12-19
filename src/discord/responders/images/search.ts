@@ -6,7 +6,7 @@ import { z } from "zod";
 
 createResponder({
     customId: "/images/:ownerId/:userId/:kind",
-    types: [ResponderType.Button, ResponderType.UserSelect],
+    types: [ResponderType.ChatInput, ResponderType.Button, ResponderType.UserSelect],
     cache: "cached",
     parse: z.object({
         ownerId: z.string(),
@@ -14,19 +14,23 @@ createResponder({
         kind: z.enum(images.kinds),
     }).parse,
     async run(interaction, { ownerId, userId, kind }) {
-        const { guild, user } = interaction;
+        const { guild } = interaction;
 
-        await interaction.deferUpdate();
+        if (interaction.isChatInputCommand()) {
+            await interaction.deferReply();
+        } else {
+            await interaction.deferUpdate();
+        }
 
-        if (user.id !== ownerId) return;
+        if (interaction.user.id !== ownerId) return;
 
-        const { user: targetUser, member } = await discord.fetchGuildUser(guild, userId, true);
-        if (!targetUser) {
+        const { user, member } = await discord.fetchGuildUser(guild, userId, true);
+        if (!user) {
             await interaction.followUp(res.danger(`${icon.danger} Não encontrei esse usuário.`));
             return;
         }
 
-        await interaction.editReply(menus.images({ user: targetUser, member, ownerId, kind }));
+        await interaction.editReply(menus.images({ user, member, ownerId, kind }));
     },
 });
 

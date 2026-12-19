@@ -1,6 +1,5 @@
 import { createCommand } from "#base";
-import { discord, icon, res } from "#functions";
-import { menus } from "#menus";
+import { emitResponder } from "@constatic/base";
 import { ApplicationCommandOptionType, ApplicationCommandType } from "discord.js";
 
 createCommand({
@@ -15,18 +14,10 @@ createCommand({
         },
     ],
     async run(interaction) {
-        const { guild, options } = interaction;
+        const { options, user } = interaction;
 
-        const target = options.getUser("usuário") ?? interaction.user;
+        const target = options.getUser("usuário") ?? user;
 
-        await interaction.deferReply();
-
-        const { user, member } = await discord.fetchGuildUser(guild, target.id, true);
-        if (!user) {
-            await interaction.editReply(res.danger(`${icon.danger} Não encontrei esse usuário.`));
-            return;
-        }
-
-        await interaction.editReply(menus.images({ user, member, ownerId: interaction.user.id, kind: "avatar" }));
+        emitResponder(`/images/${user.id}/${target.id}/avatar`, interaction);
     },
 });
