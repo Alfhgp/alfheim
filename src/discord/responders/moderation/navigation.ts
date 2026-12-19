@@ -1,6 +1,6 @@
 import { createResponder } from "#base";
 import { db } from "#database";
-import { moderation } from "#functions";
+import { moderation, schemas } from "#functions";
 import { menus } from "#menus";
 import { ResponderType } from "@constatic/base";
 import { z } from "zod";
@@ -44,7 +44,7 @@ createResponder({
     types: [ResponderType.Button],
     cache: "cached",
     parse: z.object({
-        page: z.coerce.number().int().min(0),
+        page: schemas.index,
     }).parse,
     async run(interaction, { page }) {
         await interaction.deferUpdate();

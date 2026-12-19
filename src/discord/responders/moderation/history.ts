@@ -1,5 +1,5 @@
 import { createResponder } from "#base";
-import { icon, moderation, res } from "#functions";
+import { icon, moderation, res, schemas } from "#functions";
 import { menus } from "#menus";
 import { ResponderType } from "@constatic/base";
 import { z } from "zod";
@@ -9,7 +9,7 @@ createResponder({
     types: [ResponderType.StringSelect],
     cache: "cached",
     parse: z.object({
-        page: z.coerce.number().int().min(0),
+        page: schemas.index,
     }).parse,
     async run(interaction, { page }) {
         const { guild, member, values } = interaction;

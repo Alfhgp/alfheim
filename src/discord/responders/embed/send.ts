@@ -1,5 +1,5 @@
 import { createResponder } from "#base";
-import { embedBuilder, icon, res } from "#functions";
+import { embedBuilder, icon, res, schemas } from "#functions";
 import { menus } from "#menus";
 import { emitResponder, ResponderType } from "@constatic/base";
 import { brBuilder, createLinkButton } from "@magicyan/discord";
@@ -25,7 +25,7 @@ createResponder({
     cache: "cached",
     parse: z.object({
         method: z.enum(embedBuilder.send.methods),
-        page: z.coerce.number().int().min(0),
+        page: schemas.index,
         channelId: z.string(),
     }).parse,
     async run(interaction, { method, page, channelId }) {

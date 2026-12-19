@@ -1,5 +1,5 @@
 import { createResponder } from "#base";
-import { raceGame } from "#functions";
+import { raceGame, schemas } from "#functions";
 import { menus } from "#menus";
 import { ResponderType } from "@constatic/base";
 import { z } from "zod";
@@ -9,7 +9,7 @@ createResponder({
     types: [ResponderType.Button],
     cache: "cached",
     parse: z.object({
-        position: z.coerce.number().int().min(0),
+        position: schemas.index,
     }).parse,
     async run(interaction, { position }) {
         const { channelId, message, user } = interaction;

@@ -1,5 +1,5 @@
 import { createResponder } from "#base";
-import { rankings } from "#functions";
+import { rankings, schemas } from "#functions";
 import { menus } from "#menus";
 import { emitResponder, ResponderType } from "@constatic/base";
 import { z } from "zod";
@@ -12,7 +12,7 @@ createResponder({
         ownerId: z.string(),
         game: z.enum(rankings.games),
         category: z.string(),
-        page: z.coerce.number().int().min(0),
+        page: schemas.index,
     }).parse,
     async run(interaction, { ownerId, game, category, page }) {
         const { user } = interaction;

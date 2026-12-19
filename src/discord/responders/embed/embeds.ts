@@ -1,5 +1,5 @@
 import { createResponder } from "#base";
-import { embedBuilder, icon, res } from "#functions";
+import { embedBuilder, icon, res, schemas } from "#functions";
 import { menus } from "#menus";
 import { ResponderType } from "@constatic/base";
 import { brBuilder } from "@magicyan/discord";
@@ -36,7 +36,7 @@ createResponder({
     customId: "/embed/remove/:index",
     types: [ResponderType.Button],
     cache: "cached",
-    parse: z.object({ index: embedBuilder.positionSchema }).parse,
+    parse: z.object({ index: schemas.index }).parse,
     async run(interaction, { index }) {
         const { message } = interaction;
 

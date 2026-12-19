@@ -1,5 +1,5 @@
 import { icon } from "../../utils/emojis.js";
-import { optionalText, optionalURL } from "../inputs.js";
+import { schemas } from "../../utils/schemas.js";
 import type { EmbedPart } from "./part.js";
 import { createLabel, createTextInput } from "@magicyan/discord";
 import { TextInputStyle } from "discord.js";
@@ -21,7 +21,7 @@ export const titlePart: EmbedPart = {
             }),
         ),
     ],
-    schema: () => z.object({ title: optionalText("Título", 256) }),
+    schema: () => z.object({ title: schemas.optionalText("Título", 256) }),
 };
 
 export const descriptionPart: EmbedPart = {
@@ -41,7 +41,7 @@ export const descriptionPart: EmbedPart = {
             }),
         ),
     ],
-    schema: () => z.object({ description: optionalText("Descrição", 4096) }),
+    schema: () => z.object({ description: schemas.optionalText("Descrição", 4096) }),
 };
 
 export const urlPart: EmbedPart = {
@@ -60,7 +60,7 @@ export const urlPart: EmbedPart = {
             }),
         ),
     ],
-    schema: () => z.object({ url: optionalURL("URL do título") }),
+    schema: () => z.object({ url: schemas.optionalURL("URL do título") }),
 };
 
 export const authorPart: EmbedPart = {
@@ -102,9 +102,9 @@ export const authorPart: EmbedPart = {
     schema: () =>
         z
             .object({
-                name: optionalText("Nome do autor", 256),
-                icon_url: optionalURL("Ícone do autor"),
-                url: optionalURL("Link do autor"),
+                name: schemas.optionalText("Nome do autor", 256),
+                icon_url: schemas.optionalURL("Ícone do autor"),
+                url: schemas.optionalURL("Link do autor"),
             })
             .refine(
                 author => author.name || !(author.icon_url || author.url),
@@ -145,8 +145,8 @@ export const footerPart: EmbedPart = {
     schema: () =>
         z
             .object({
-                text: optionalText("Texto do footer", 2048),
-                icon_url: optionalURL("Ícone do footer"),
+                text: schemas.optionalText("Texto do footer", 2048),
+                icon_url: schemas.optionalURL("Ícone do footer"),
             })
             .refine(footer => footer.text || !footer.icon_url, "Footer: informe o texto para usar ícone")
             .transform(({ text, icon_url }) => ({

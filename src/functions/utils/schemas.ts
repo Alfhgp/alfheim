@@ -1,10 +1,10 @@
 import { z } from "zod";
 
-export function requiredText(name: string, limit: number) {
+function requiredText(name: string, limit: number) {
     return z
         .string()
         .trim()
-        .min(1, `${name}: não pode ficar vazio`)
+        .min(1, `${name}: preencha este campo`)
         .max(limit, `${name}: máximo de ${limit} caracteres`);
 }
 
@@ -16,11 +16,11 @@ function emptyAsUndefined(schema: z.ZodType<string, string>) {
         .transform(value => value || undefined);
 }
 
-export function optionalText(name: string, limit: number) {
+function optionalText(name: string, limit: number) {
     return emptyAsUndefined(requiredText(name, limit));
 }
 
-export function optionalURL(name: string) {
+function optionalURL(name: string) {
     return emptyAsUndefined(
         z.url({
             protocol: /^https?$/,
@@ -28,3 +28,10 @@ export function optionalURL(name: string) {
         }),
     );
 }
+
+export const schemas = {
+    index: z.coerce.number().int().min(0),
+    requiredText,
+    optionalText,
+    optionalURL,
+};

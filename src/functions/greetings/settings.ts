@@ -1,7 +1,7 @@
 import { db, type GreetingKind, greetingKinds, type Greetings } from "#database";
 import { parseInput, type Result, succeed } from "../utils/common.js";
+import { schemas } from "../utils/schemas.js";
 import { greetingInfo, maxMessageLength } from "./messages.js";
-import { z } from "zod";
 
 export interface GreetingSettings {
     kind: GreetingKind;
@@ -10,11 +10,7 @@ export interface GreetingSettings {
     message: string;
 }
 
-const messageSchema = z
-    .string()
-    .trim()
-    .min(1, "A mensagem não pode ficar vazia.")
-    .max(maxMessageLength, `A mensagem pode ter até ${maxMessageLength} caracteres.`);
+const messageSchema = schemas.requiredText("Mensagem", maxMessageLength);
 
 function resolveGreeting(kind: GreetingKind, stored: Greetings): GreetingSettings {
     const { isEnabled, channelId, message } = stored[kind];

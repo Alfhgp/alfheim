@@ -1,13 +1,13 @@
 import { createResponder } from "#base";
-import { embedBuilder, icon, res } from "#functions";
+import { embedBuilder, icon, res, schemas } from "#functions";
 import { menus } from "#menus";
 import { ResponderType } from "@constatic/base";
 import { brBuilder, createModalFields, modalFieldsToRecord } from "@magicyan/discord";
 import { z } from "zod";
 
 const paramsSchema = z.object({
-    index: embedBuilder.positionSchema,
-    position: embedBuilder.positionSchema,
+    index: schemas.index,
+    position: schemas.index,
 });
 
 createResponder({

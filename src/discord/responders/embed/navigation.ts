@@ -1,10 +1,8 @@
 import { createResponder } from "#base";
-import { embedBuilder } from "#functions";
+import { embedBuilder, schemas } from "#functions";
 import { menus } from "#menus";
 import { emitResponder, ResponderType } from "@constatic/base";
 import { z } from "zod";
-
-const { positionSchema } = embedBuilder;
 
 createResponder({
     customId: "/embed/view",
@@ -21,7 +19,7 @@ createResponder({
     customId: "/embed/main/:index",
     types: [ResponderType.Button, ResponderType.StringSelect],
     cache: "cached",
-    parse: z.object({ index: positionSchema }).parse,
+    parse: z.object({ index: schemas.index }).parse,
     async run(interaction, { index }) {
         const { message } = interaction;
 
@@ -38,7 +36,7 @@ createResponder({
     customId: "/embed/part/:index",
     types: [ResponderType.StringSelect],
     cache: "cached",
-    parse: z.object({ index: positionSchema }).parse,
+    parse: z.object({ index: schemas.index }).parse,
     async run(interaction, { index }) {
         const { message, values } = interaction;
 
@@ -58,7 +56,7 @@ createResponder({
     customId: "/embed/fields/:index",
     types: [ResponderType.Button],
     cache: "cached",
-    parse: z.object({ index: positionSchema }).parse,
+    parse: z.object({ index: schemas.index }).parse,
     async run(interaction, { index }) {
         const { message } = interaction;
 
@@ -75,7 +73,7 @@ createResponder({
     customId: "/embed/fields/:index/select",
     types: [ResponderType.StringSelect],
     cache: "cached",
-    parse: z.object({ index: positionSchema }).parse,
+    parse: z.object({ index: schemas.index }).parse,
     async run(interaction, { index }) {
         const { message, values } = interaction;
 

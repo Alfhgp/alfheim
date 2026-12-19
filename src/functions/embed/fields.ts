@@ -1,4 +1,4 @@
-import { requiredText } from "./inputs.js";
+import { schemas } from "../utils/schemas.js";
 import type { EmbedEditor } from "./update.js";
 import { createCheckbox, createLabel, createTextInput } from "@magicyan/discord";
 import { type APIEmbedField, TextInputStyle } from "discord.js";
@@ -7,8 +7,8 @@ import { z } from "zod";
 export const maxFields = 25;
 
 const fieldSchema = z.object({
-    name: requiredText("Nome do field", 256),
-    value: requiredText("Valor do field", 1024),
+    name: schemas.requiredText("Nome do field", 256),
+    value: schemas.requiredText("Valor do field", 1024),
     inline: z.boolean(),
 });
 

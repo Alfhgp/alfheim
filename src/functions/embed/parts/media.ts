@@ -1,5 +1,5 @@
 import { icon, type IconInfo } from "../../utils/emojis.js";
-import { optionalURL } from "../inputs.js";
+import { schemas } from "../../utils/schemas.js";
 import type { EmbedPart } from "./part.js";
 import { createLabel, createTextInput } from "@magicyan/discord";
 import { z } from "zod";
@@ -21,7 +21,7 @@ function mediaPart(key: "image" | "thumbnail", label: string, emoji: IconInfo): 
                 }),
             ),
         ],
-        schema: () => z.object({ url: optionalURL(label) }).transform(({ url }) => ({ [key]: url && { url } })),
+        schema: () => z.object({ url: schemas.optionalURL(label) }).transform(({ url }) => ({ [key]: url && { url } })),
     };
 }
 
