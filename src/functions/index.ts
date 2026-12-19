@@ -1,5 +1,6 @@
 export * from "./battleroyale/index.js";
 export * from "./embed/index.js";
+export * from "./greetings/index.js";
 export * from "./images/index.js";
 export * from "./moderation/index.js";
 export * from "./race/index.js";

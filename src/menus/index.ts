@@ -6,6 +6,7 @@ import { battleRoyaleResultMenu } from "./battleroyale/result.js";
 import { embedFieldsMenu } from "./embed/fields.js";
 import { embedMainMenu } from "./embed/main.js";
 import { embedSendMenu } from "./embed/send.js";
+import { greetingMessageMenu } from "./greetings/message.js";
 import { imagesMenu } from "./images/main.js";
 import { moderationHistoryMenu } from "./moderation/history.js";
 import { moderationMainMenu } from "./moderation/main.js";
@@ -16,6 +17,8 @@ import { raceLobbyMenu } from "./race/lobby.js";
 import { raceResultMenu } from "./race/result.js";
 import { raceTrackMenu } from "./race/track.js";
 import { rankingMenu } from "./ranking/main.js";
+import { settingsGreetingsMenu } from "./settings/greetings.js";
+import { settingsMainMenu } from "./settings/main.js";
 
 export const menus = {
     about: aboutMenu,
@@ -32,6 +35,9 @@ export const menus = {
         fields: embedFieldsMenu,
         send: embedSendMenu,
     },
+    greetings: {
+        message: greetingMessageMenu,
+    },
     images: imagesMenu,
     moderation: {
         main: moderationMainMenu,
@@ -46,4 +52,8 @@ export const menus = {
         result: raceResultMenu,
     },
     ranking: rankingMenu,
+    settings: {
+        main: settingsMainMenu,
+        greetings: settingsGreetingsMenu,
+    },
 };

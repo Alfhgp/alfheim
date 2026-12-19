@@ -35,6 +35,10 @@ function formatPosition(position: number): string {
     return medals.at(position - 1) ?? `\`${position}º\``;
 }
 
+function formatList(items: string[]): string {
+    return listFormat.format(items);
+}
+
 function formatDuration(milliseconds: number): string {
     let remaining = milliseconds;
 
@@ -71,6 +75,7 @@ export const text = {
     formatNumber,
     formatCount,
     formatPosition,
+    formatList,
     formatDuration,
     parseDuration,
     containsLink,

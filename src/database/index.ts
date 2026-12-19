@@ -32,5 +32,6 @@ export * from "./schemas/battleroyale.js";
 export * from "./schemas/race.js";
 
 export type WarnRule = Awaited<ReturnType<typeof db.guilds.findWarnRules>>[number];
+export type Greetings = Awaited<ReturnType<typeof db.guilds.findGreetings>>;
 export type AfkStatus = Awaited<ReturnType<typeof db.members.findAfk>>[number];
 export type Punishment = Awaited<ReturnType<typeof db.punishments.findHistory>>[number];
