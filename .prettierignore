@@ -1,0 +1,6 @@
+build
+node_modules
+.devenv
+.direnv
+pnpm-lock.yaml
+.pre-commit-config.yaml

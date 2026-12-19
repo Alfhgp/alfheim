@@ -1,0 +1,42 @@
+# Folders
+/build
+/dist
+/discloud
+/deprecated
+/node_modules
+
+# Files
+/.env
+/.env.*
+!/.env.example
+
+# Config files
+/firebase.json
+
+# Devenv / direnv
+/.devenv*
+/.direnv
+/devenv.local.nix
+/devenv.local.yaml
+/.pre-commit-config.yaml
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editors and OS
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
+/.idea
+.DS_Store
+Thumbs.db
+
+# Extensions
+*.zip
+*.sqlite
+*.sql
+*.exe
+*.db
+*.development.json
