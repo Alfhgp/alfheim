@@ -26,9 +26,11 @@ createCommand({
             return;
         }
 
+        await interaction.deferReply();
+
         await db.members.setAfk(member, reason);
 
-        await interaction.reply(
+        await interaction.editReply(
             res
                 .success(brBuilder(`### ${icon.sleeping} Você está AFK. Vou avisar quem te mencionar:`, `> ${reason}`))
                 .public(),
