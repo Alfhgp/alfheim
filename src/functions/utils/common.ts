@@ -1,3 +1,5 @@
+import type { z } from "zod";
+
 interface Failure {
     success: false;
     error: string;
@@ -9,6 +11,18 @@ export const succeed = { success: true } as const;
 
 export function fail(error: string): Failure {
     return { success: false, error };
+}
+
+export function parseInput<Schema extends z.ZodType>(
+    schema: Schema,
+    input: unknown,
+): Result<{ data: z.output<Schema> }> {
+    const result = schema.safeParse(input);
+    if (!result.success) {
+        return fail(result.error.issues.map(issue => `- ${issue.message}`).join("\n"));
+    }
+
+    return { success: true, data: result.data };
 }
 
 export function shuffle<T>(items: readonly T[]): T[] {

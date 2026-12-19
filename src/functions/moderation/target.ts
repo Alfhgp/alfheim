@@ -3,6 +3,11 @@ import { discord } from "../utils/discord.js";
 import { checkPunishment, checkTarget } from "./permissions.js";
 import type { GuildMember } from "discord.js";
 
+interface TargetPunishment {
+    type: PunishmentType;
+    isAvailable: boolean;
+}
+
 export interface PunishTarget {
     id: string;
     displayName: string;
@@ -11,7 +16,7 @@ export interface PunishTarget {
     activeWarns: number;
     timeoutEndsAt: Date | null;
     blockedReason: string | null;
-    availableTypes: PunishmentType[];
+    punishments: TargetPunishment[];
 }
 
 export async function fetchPunishTarget(moderator: GuildMember, userId: string): Promise<PunishTarget | null> {
@@ -32,6 +37,9 @@ export async function fetchPunishTarget(moderator: GuildMember, userId: string):
         activeWarns: await db.punishments.countActiveWarns(guild.id, userId),
         timeoutEndsAt: member?.isCommunicationDisabled() ? member.communicationDisabledUntil : null,
         blockedReason: targetCheck.success ? null : targetCheck.error,
-        availableTypes: punishmentTypes.filter(type => checkPunishment(moderator, userId, member, type).success),
+        punishments: punishmentTypes.map(type => ({
+            type,
+            isAvailable: checkPunishment(moderator, userId, member, type).success,
+        })),
     };
 }

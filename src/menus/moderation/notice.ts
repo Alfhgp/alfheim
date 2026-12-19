@@ -1,4 +1,4 @@
-import { icon, moderation, type PunishmentNotice } from "#functions";
+import { icon, moderation, type PunishmentNotice, text } from "#functions";
 import { brBuilder, createContainer } from "@magicyan/discord";
 import type { MessageCreateOptions } from "discord.js";
 
@@ -10,7 +10,7 @@ export function moderationNoticeMenu<R>({ guildName, type, reason, duration }: P
         brBuilder(
             `## ${emoji} Você foi ${past} em ${guildName}`,
             `${icon.notes} **Motivo**: ${reason}`,
-            duration && `${icon.clock} **Duração**: ${moderation.formatDuration(duration)}`,
+            duration && `${icon.clock} **Duração**: ${text.formatDuration(duration)}`,
         ),
     );
 

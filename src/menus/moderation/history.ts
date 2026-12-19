@@ -15,7 +15,7 @@ function describeRecord(record: PunishmentRecord): string {
 
     const automatic = record.isAutomatic ? " (automática)" : "";
     const revokedBy = record.revokedBy ? ` por ${userMention(record.revokedBy)}` : "";
-    const duration = record.duration ? ` - ${moderation.formatDuration(record.duration)}` : "";
+    const duration = record.duration ? ` - ${text.formatDuration(record.duration)}` : "";
 
     return brBuilder(
         `${emoji} **${label}**${automatic} - ${statusLabels[record.status]}${revokedBy}`,

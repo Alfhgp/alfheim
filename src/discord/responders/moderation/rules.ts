@@ -1,6 +1,6 @@
 import { createResponder } from "#base";
-import { db } from "#database";
-import { icon, moderation, res, warnRuleTypes } from "#functions";
+import { db, warnRuleTypes } from "#database";
+import { icon, moderation, res } from "#functions";
 import { emitResponder, ResponderType } from "@constatic/base";
 import { createLabel, createModalFields, createRadioGroup, createTextInput } from "@magicyan/discord";
 import { z } from "zod";

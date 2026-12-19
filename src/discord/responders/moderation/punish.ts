@@ -1,5 +1,6 @@
 import { createResponder } from "#base";
-import { discord, icon, moderation, punishmentTypes, res } from "#functions";
+import { punishmentTypes } from "#database";
+import { discord, icon, moderation, res } from "#functions";
 import { menus } from "#menus";
 import { ResponderType } from "@constatic/base";
 import { createCheckbox, createLabel, createModalFields, createTextInput } from "@magicyan/discord";

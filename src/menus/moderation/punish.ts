@@ -1,4 +1,4 @@
-import { icon, moderation, punishmentTypes, type PunishTarget, text } from "#functions";
+import { icon, moderation, type PunishTarget, text } from "#functions";
 import { createNav } from "../shared.js";
 import { brBuilder, createContainer, createRow, createThumbArea, Separator } from "@magicyan/discord";
 import { ButtonBuilder, ButtonStyle, type InteractionReplyOptions, time, UserSelectMenuBuilder } from "discord.js";
@@ -26,7 +26,7 @@ export function moderationPunishMenu<R>(target?: PunishTarget): R {
             target.avatarURL,
         ),
         createRow(
-            punishmentTypes.map(type => {
+            target.punishments.map(({ type, isAvailable }) => {
                 const { action, emoji } = moderation.punishmentInfo[type];
 
                 return new ButtonBuilder({
@@ -34,7 +34,7 @@ export function moderationPunishMenu<R>(target?: PunishTarget): R {
                     label: action,
                     emoji,
                     style: type === "warn" ? ButtonStyle.Primary : ButtonStyle.Danger,
-                    disabled: !target.availableTypes.includes(type),
+                    disabled: !isAvailable,
                 });
             }),
         ),

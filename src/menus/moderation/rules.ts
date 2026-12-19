@@ -1,4 +1,5 @@
-import { icon, moderation, text, type WarnRule } from "#functions";
+import type { WarnRule } from "#database";
+import { icon, moderation, text } from "#functions";
 import { createNav } from "../shared.js";
 import { brBuilder, createContainer, createRow, Separator } from "@magicyan/discord";
 import { ButtonBuilder, ButtonStyle, type InteractionReplyOptions, StringSelectMenuBuilder } from "discord.js";
@@ -7,7 +8,8 @@ const warnNoun = { one: "advertência", other: "advertências" };
 
 function describeRule(rule: WarnRule): string {
     const { label } = moderation.punishmentInfo[rule.type];
-    const duration = rule.duration ? ` por ${moderation.formatDuration(rule.duration)}` : "";
+
+    const duration = rule.duration ? ` por ${text.formatDuration(rule.duration)}` : "";
 
     return `${label}${duration}`;
 }

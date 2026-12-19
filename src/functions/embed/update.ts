@@ -1,4 +1,4 @@
-import { fail, type Result } from "../utils/common.js";
+import { fail, parseInput, type Result } from "../utils/common.js";
 import { findTotalLimitError, hasVisibleContent } from "./state.js";
 import type { APIEmbed } from "discord.js";
 import type { z } from "zod";
@@ -23,12 +23,12 @@ export function updateEmbed({ embeds, index, editor, values }: UpdateEmbedOption
         return fail("Esta ação não está mais disponível para esta embed.");
     }
 
-    const result = editor.schema(embed).safeParse(values);
-    if (!result.success) {
-        return fail(result.error.issues.map(issue => `- ${issue.message}`).join("\n"));
+    const parsed = parseInput(editor.schema(embed), values);
+    if (!parsed.success) {
+        return parsed;
     }
 
-    const updated = { ...embed, ...result.data };
+    const updated = { ...embed, ...parsed.data };
     if (!hasVisibleContent(updated)) {
         return fail(
             "A embed não pode ficar vazia: mantenha título, descrição, autor, footer, imagem, thumbnail ou um field.",
