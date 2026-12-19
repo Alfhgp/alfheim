@@ -15,7 +15,8 @@
         "watch": "tsx --watch --env-file=.env ./src/index.ts",
         "watch:dev": "tsx --watch --env-file=.env.dev ./src/index.ts",
         "start": "node --env-file=.env .",
-        "start:dev": "node --env-file=.env.dev ."
+        "start:dev": "node --env-file=.env.dev .",
+        "prepare": "husky"
     },
     "dependencies": {
         "@constatic/base": "latest",
@@ -32,11 +33,20 @@
         "eslint-config-prettier": "^10.2.0",
         "eslint-plugin-perfectionist": "^5.14.0",
         "globals": "^17.15.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.7.0",
         "prettier": "^3.10.3",
         "tsup": "^8.3.5",
         "tsx": "4.19.3",
         "typescript": "5.9.3",
         "typescript-eslint": "^8.76.0"
+    },
+    "lint-staged": {
+        "*.{ts,js,cjs,mjs}": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "*.{json,md,yaml,yml}": "prettier --write"
     },
     "imports": {
         "#env": [
