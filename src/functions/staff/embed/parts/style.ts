@@ -1,7 +1,6 @@
 import { icon } from "../../../utils/emojis.js";
-import { hexToNumber } from "../state.js";
 import type { EmbedPart } from "./part.js";
-import { capitalize, createCheckbox, createLabel } from "@magicyan/discord";
+import { capitalize, createCheckbox, createLabel, hexToRgb } from "@magicyan/discord";
 import { StringSelectMenuBuilder } from "discord.js";
 import { z } from "zod";
 
@@ -23,7 +22,7 @@ export const colorPart: EmbedPart = {
                     description: hex,
                     value: hex,
                     emoji: icon.color,
-                    default: hexToNumber(hex) === embed.color,
+                    default: hexToRgb(hex) === embed.color,
                 })),
             }),
         ),
@@ -33,7 +32,7 @@ export const colorPart: EmbedPart = {
             .object({
                 color: z.tuple([z.enum(Object.values(constants.colors), "Cor: escolha uma cor da paleta")]),
             })
-            .transform(({ color: [hex] }) => ({ color: hexToNumber(hex) })),
+            .transform(({ color: [hex] }) => ({ color: hexToRgb(hex) })),
 };
 
 export const timestampPart: EmbedPart = {

@@ -1,3 +1,4 @@
+import { hexToRgb } from "@magicyan/discord";
 import type { APIEmbed, Message } from "discord.js";
 
 export const maxEmbeds = 10;
@@ -31,14 +32,10 @@ export function hasVisibleContent(embed: APIEmbed): boolean {
     return visibleParts.some(key => embed[key]) || Boolean(embed.fields?.length);
 }
 
-export function hexToNumber(hex: string): number {
-    return Number.parseInt(hex.slice(1), 16);
-}
-
 export function createDefaultEmbed(): APIEmbed {
     return {
         description: "Escreva aqui a descrição da sua embed",
-        color: hexToNumber(constants.colors.azoxo),
+        color: hexToRgb(constants.colors.azoxo),
     };
 }
 

@@ -3,7 +3,7 @@ import { punishmentTypes } from "#database";
 import { discord, icon, moderation, res } from "#functions";
 import { menus } from "#menus";
 import { ResponderType } from "@constatic/base";
-import { createCheckbox, createLabel, createModalFields, createTextInput } from "@magicyan/discord";
+import { createCheckbox, createLabel, createModalFields, createTextInput, limitText } from "@magicyan/discord";
 import { TextInputStyle } from "discord.js";
 import { z } from "zod";
 
@@ -61,7 +61,7 @@ createResponder({
         if (interaction.isButton()) {
             await interaction.showModal({
                 customId: interaction.customId,
-                title: `${action} ${user.username}`.slice(0, 45),
+                title: limitText(`${action} ${user.username}`, 45),
                 components: createModalFields(
                     `Você vai **${action.toLowerCase()}** ${user.username}. O membro recebe o motivo via dm.`,
                     createLabel(

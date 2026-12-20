@@ -1,7 +1,8 @@
 import type { GreetingKind } from "#database";
 import { icon, type IconInfo } from "../../utils/emojis.js";
 import { text } from "../../utils/text.js";
-import { Collection, type Guild, type User, userMention } from "discord.js";
+import { replaceText } from "@magicyan/discord";
+import { type Guild, type User, userMention } from "discord.js";
 
 interface GreetingInfo {
     label: string;
@@ -29,17 +30,17 @@ export const greetingInfo = {
     },
 } satisfies Record<GreetingKind, GreetingInfo>;
 
-const variables = new Collection<string, (context: VariableContext) => string>([
-    ["membro", ({ user }) => userMention(user.id)],
-    ["nome", ({ user }) => user.displayName],
-    ["servidor", ({ guild }) => guild.name],
-    ["membros", ({ guild }) => text.formatNumber(guild.memberCount)],
-]);
+const variables = {
+    "{membro}": ({ user }) => userMention(user.id),
+    "{nome}": ({ user }) => user.displayName,
+    "{servidor}": ({ guild }) => guild.name,
+    "{membros}": ({ guild }) => text.formatNumber(guild.memberCount),
+} satisfies Record<string, (context: VariableContext) => string>;
 
-const variablePattern = /\{(\w+)\}/g;
-
-export const greetingVariables = Array.from(variables.keys(), name => `{${name}}`);
+export const greetingVariables = Object.keys(variables);
 
 export function formatGreeting(message: string, context: VariableContext): string {
-    return message.replace(variablePattern, (variable, name: string) => variables.get(name)?.(context) ?? variable);
+    const values = Object.entries(variables).map(([variable, resolve]) => [variable, resolve(context)] as const);
+
+    return replaceText(message, Object.fromEntries(values));
 }

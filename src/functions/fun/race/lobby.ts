@@ -1,5 +1,5 @@
 import { findRace, type LobbyOutcome, type Race } from "./state.js";
-import { setTimeout } from "node:timers/promises";
+import { withTimeout } from "@magicyan/discord";
 
 export const minRunners = 2;
 export const maxRunners = 20;
@@ -17,10 +17,9 @@ export function findLobby(channelId: string, messageId: string): Race | undefine
 }
 
 export async function waitForLobby(race: Race): Promise<LobbyOutcome> {
-    const outcome = await Promise.race([
-        race.outcome,
-        setTimeout<LobbyOutcome>(race.startsAt.getTime() - Date.now(), "start"),
-    ]);
+    const timeUntilStart = race.startsAt.getTime() - Date.now();
+
+    const outcome = await withTimeout<LobbyOutcome, LobbyOutcome>(race.outcome, timeUntilStart, "start");
 
     race.isLocked = true;
 

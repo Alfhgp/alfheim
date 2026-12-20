@@ -2,6 +2,7 @@ import { db, type PunishmentType, type WarnRule } from "#database";
 import { discord } from "../../utils/discord.js";
 import { fail, type Result } from "../../utils/result.js";
 import { checkBotCapability } from "./permissions.js";
+import { limitText } from "@magicyan/discord";
 import type { Guild, MessageCreateOptions, User } from "discord.js";
 
 export interface PunishmentNotice {
@@ -30,7 +31,7 @@ export interface AutomaticPunishment {
 export type PunishmentResult = Result<{ automatic: AutomaticPunishment | null }>;
 
 async function enforce({ guild, user, type, reason, duration }: PunishmentRequest): Promise<boolean> {
-    const auditReason = reason.slice(0, 512);
+    const auditReason = limitText(reason, 512);
 
     const action = {
         ban: () => guild.bans.create(user.id, { reason: auditReason }),
