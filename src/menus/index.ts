@@ -8,6 +8,7 @@ import { rankingMenu } from "./fun/ranking/main.js";
 import { aboutMenu } from "./public/about/main.js";
 import { afkNoticeMenu } from "./public/afk/notice.js";
 import { imagesMenu } from "./public/images/main.js";
+import { previewMenu } from "./public/previews/main.js";
 import { embedFieldsMenu } from "./staff/embed/fields.js";
 import { embedMainMenu } from "./staff/embed/main.js";
 import { embedSendMenu } from "./staff/embed/send.js";
@@ -38,6 +39,7 @@ export const menus = {
         notice: afkNoticeMenu,
     },
     images: imagesMenu,
+    preview: previewMenu,
 
     embed: {
         main: embedMainMenu,

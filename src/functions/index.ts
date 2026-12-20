@@ -3,6 +3,7 @@ export * from "./fun/race/index.js";
 export * from "./fun/ranking/index.js";
 
 export * from "./public/images/index.js";
+export * from "./public/previews/index.js";
 
 export * from "./staff/embed/index.js";
 export * from "./staff/greetings/index.js";
