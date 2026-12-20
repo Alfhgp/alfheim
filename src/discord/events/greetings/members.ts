@@ -10,7 +10,7 @@ async function sendGreeting(kind: GreetingKind, user: User, guild: Guild) {
     const greeting = await greetings.prepare(kind, user, guild);
     if (!greeting) return;
 
-    await greeting.channel.send(menus.greetings.message({ kind, user, text: greeting.text })).catch(() => null);
+    await greeting.channel.send(menus.settings.greetingMessage({ kind, user, text: greeting.text })).catch(() => null);
 }
 
 createEvent({

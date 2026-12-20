@@ -1,4 +1,14 @@
+import { fail, type Result } from "./result.js";
 import { z } from "zod";
+
+function parse<Schema extends z.ZodType>(schema: Schema, input: unknown): Result<{ data: z.output<Schema> }> {
+    const result = schema.safeParse(input);
+    if (!result.success) {
+        return fail(result.error.issues.map(issue => `- ${issue.message}`).join("\n"));
+    }
+
+    return { success: true, data: result.data };
+}
 
 function requiredText(name: string, limit: number) {
     return z
@@ -30,6 +40,7 @@ function optionalURL(name: string) {
 }
 
 export const schemas = {
+    parse,
     index: z.coerce.number().int().min(0),
     requiredText,
     optionalText,
