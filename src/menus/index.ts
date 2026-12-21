@@ -17,9 +17,6 @@ import { moderationMainMenu } from "./staff/moderation/main.js";
 import { moderationNoticeMenu } from "./staff/moderation/notice.js";
 import { moderationPunishMenu } from "./staff/moderation/punish.js";
 import { moderationRulesMenu } from "./staff/moderation/rules.js";
-import { settingsGreetingsMenu } from "./staff/settings/greetings.js";
-import { settingsMainMenu } from "./staff/settings/main.js";
-import { settingsGreetingMessageMenu } from "./staff/settings/message.js";
 
 export const menus = {
     battleRoyale: {
@@ -52,10 +49,5 @@ export const menus = {
         rules: moderationRulesMenu,
         history: moderationHistoryMenu,
         notice: moderationNoticeMenu,
-    },
-    settings: {
-        main: settingsMainMenu,
-        greetings: settingsGreetingsMenu,
-        greetingMessage: settingsGreetingMessageMenu,
     },
 };

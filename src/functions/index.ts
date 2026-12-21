@@ -6,7 +6,6 @@ export * from "./public/images/index.js";
 export * from "./public/previews/index.js";
 
 export * from "./staff/embed/index.js";
-export * from "./staff/greetings/index.js";
 export * from "./staff/moderation/index.js";
 
 export * from "./utils/cooldown.js";
