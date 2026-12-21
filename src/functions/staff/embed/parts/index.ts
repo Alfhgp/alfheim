@@ -1,5 +1,5 @@
+import type { EmbedPart } from "#types/embed.js";
 import { imagePart, thumbnailPart } from "./media.js";
-import type { EmbedPart } from "./part.js";
 import { colorPart, timestampPart } from "./style.js";
 import { authorPart, descriptionPart, footerPart, titlePart, urlPart } from "./text.js";
 

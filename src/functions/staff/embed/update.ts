@@ -1,13 +1,9 @@
-import { fail, type Result } from "../../utils/result.js";
+import type { EmbedEditor } from "#types/embed.js";
+import type { Result } from "#types/result.js";
+import { fail } from "../../utils/result.js";
 import { schemas } from "../../utils/schemas.js";
 import { findTotalLimitError, hasVisibleContent } from "./state.js";
 import type { APIEmbed } from "discord.js";
-import type { z } from "zod";
-
-export interface EmbedEditor {
-    isAvailable?(embed: APIEmbed): boolean;
-    schema(embed: APIEmbed): z.ZodType<Partial<APIEmbed>>;
-}
 
 type UpdateResult = Result<{ embeds: APIEmbed[] }>;
 

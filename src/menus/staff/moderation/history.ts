@@ -1,5 +1,6 @@
-import { type HistoryPage, icon, moderation, type PunishmentRecord, type PunishmentStatus, text } from "#functions";
-import { createNav, createPagination } from "../../shared.js";
+import { icon, moderation, text } from "#functions";
+import type { HistoryPage, PunishmentRecord, PunishmentStatus } from "#types/moderation.js";
+import { createNav, createPagination } from "../../nav.js";
 import { brBuilder, createContainer, createRow, createThumbArea, limitText, Separator } from "@magicyan/discord";
 import { type InteractionReplyOptions, StringSelectMenuBuilder, time, userMention } from "discord.js";
 

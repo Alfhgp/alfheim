@@ -1,4 +1,5 @@
 import { db, type Punishment, punishmentTypes } from "#database";
+import type { HistoryPage, MemberHistory, PunishmentRecord, PunishmentStatus } from "#types/moderation.js";
 import { discord } from "../../utils/discord.js";
 import { punishmentInfo } from "./punishments.js";
 import type { Guild } from "discord.js";
@@ -7,35 +8,6 @@ const recentLimit = 8;
 const revocableLimit = 25;
 
 const revocableTypes = punishmentTypes.filter(type => punishmentInfo[type].isRevocable);
-
-export type PunishmentStatus = "active" | "expired" | "revoked" | "applied";
-
-export interface PunishmentRecord extends Pick<
-    Punishment,
-    "type" | "reason" | "moderatorId" | "isAutomatic" | "createdAt"
-> {
-    id: string;
-    duration?: number;
-    revokedBy?: string;
-    status: PunishmentStatus;
-    isRevocable: boolean;
-}
-
-export interface MemberHistory {
-    userId: string;
-    displayName: string;
-    avatarURL: string;
-    activeWarns: number;
-    totalPunishments: number;
-    recent: PunishmentRecord[];
-    revocable: PunishmentRecord[];
-}
-
-export interface HistoryPage {
-    history: MemberHistory | null;
-    page: number;
-    totalPages: number;
-}
 
 function resolveStatus(punishment: Punishment): PunishmentStatus {
     if (punishment.revokedAt) {

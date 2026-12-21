@@ -1,4 +1,5 @@
-import { type Battle, findBattle, lobbyIdleTime, type LobbyOutcome } from "./state.js";
+import type { Battle, LobbyOutcome } from "#types/games.js";
+import { findBattle, lobbyIdleTime } from "./state.js";
 
 export const minPlayers = 5;
 export const maxPlayers = 30;

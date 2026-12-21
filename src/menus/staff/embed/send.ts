@@ -1,4 +1,5 @@
-import { type ChannelOption, icon, type IconInfo, type SendMethod } from "#functions";
+import { icon, type IconInfo, type SendMethod } from "#functions";
+import type { ChannelOption } from "#types/embed.js";
 import { createRow, limitText } from "@magicyan/discord";
 import {
     type APIEmbed,

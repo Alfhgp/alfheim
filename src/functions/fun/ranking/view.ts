@@ -1,24 +1,18 @@
+import type { PlayerStats, RankingBoard, RankingEntry, Standing } from "#types/ranking.js";
 import { battleRoyaleBoard } from "../battleroyale/stats.js";
 import { raceBoard } from "../race/stats.js";
-import type { RankingBoard, RankingEntry } from "./board.js";
 import type { User } from "discord.js";
 
 export const games = ["race", "battleroyale"] as const;
 
-type RankingGame = (typeof games)[number];
-
-export const personalCategory = "me";
+export type RankingGame = (typeof games)[number];
 
 export const boards: Record<RankingGame, RankingBoard> = {
     race: raceBoard,
     battleroyale: battleRoyaleBoard,
 };
 
-export interface Standing {
-    field: string;
-    value: number;
-    position: number | null;
-}
+export const personalCategory = "me";
 
 export type RankingView =
     | {
@@ -37,32 +31,51 @@ export type RankingView =
           standings: Standing[] | null;
       };
 
-async function fetchStanding(board: RankingBoard, field: string, value: number): Promise<Standing> {
-    return {
-        field,
-        value,
-        position: value > 0 ? await board.fetchPosition(field, value) : null,
-    };
+export function defaultCategory(game: RankingGame): string {
+    const [firstField] = Object.keys(boards[game].categories);
+
+    return firstField;
+}
+
+function readStat(player: PlayerStats, field: string): number {
+    const value = player[field];
+
+    return typeof value === "number" ? value : 0;
+}
+
+async function fetchStandings(board: RankingBoard, userId: string): Promise<Standing[] | null> {
+    const player = await board.stats.findPlayer(userId);
+    if (!player) {
+        return null;
+    }
+
+    return await Promise.all(
+        Object.keys(board.categories).map(async field => {
+            const value = readStat(player, field);
+            const position = value > 0 ? (await board.stats.countAhead(field, value)) + 1 : null;
+
+            return { field, value, position };
+        }),
+    );
+}
+
+async function fetchLeaderboard(board: RankingBoard, field: string): Promise<RankingEntry[]> {
+    const players = await board.stats.findTop(field);
+
+    return players.map(player => ({ userId: player.id, username: player.username, value: readStat(player, field) }));
 }
 
 export async function fetchRanking(game: RankingGame, category: string, user: User): Promise<RankingView> {
     const board = boards[game];
 
     if (category === personalCategory) {
-        const stats = await board.fetchPersonal(user.id);
-        const standings =
-            stats &&
-            (await Promise.all(
-                Object.keys(board.categories).map(field => fetchStanding(board, field, stats[field] ?? 0)),
-            ));
-
         return {
             game,
             kind: "personal",
             viewerId: user.id,
             username: user.username,
             avatarURL: user.displayAvatarURL(),
-            standings,
+            standings: await fetchStandings(board, user.id),
         };
     }
 
@@ -70,19 +83,7 @@ export async function fetchRanking(game: RankingGame, category: string, user: Us
         throw new Error(`Unknown ranking category: ${category}`);
     }
 
-    const entries = await board.fetchLeaderboard(category);
+    const entries = await fetchLeaderboard(board, category);
 
     return { game, kind: "leaderboard", field: category, entries, viewerId: user.id };
-}
-
-export function rankingChoices(game: RankingGame) {
-    const board = boards[game];
-
-    return [
-        ...Object.entries(board.categories).map(([value, category]) => ({
-            name: `${category.symbol} ${category.label}`,
-            value,
-        })),
-        { name: `${board.personal.symbol} ${board.personal.label}`, value: personalCategory },
-    ];
 }

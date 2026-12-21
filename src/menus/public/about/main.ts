@@ -20,7 +20,6 @@ export function aboutMenu<R>({ name, avatarURL }: AboutMenuProps): R {
             avatarURL,
         ),
         Separator.Default,
-
         createRow(
             createLinkButton({
                 url: repositoryURL,
@@ -28,11 +27,6 @@ export function aboutMenu<R>({ name, avatarURL }: AboutMenuProps): R {
                 emoji: icon.github,
             }),
         ),
-
-        // createSection(
-        //    "-# Participe do meu desenvolvimento",
-        //    createLinkButton({ url: repositoryURL, label: "GitHub", emoji: icon.github }),
-        //),
     );
 
     return {

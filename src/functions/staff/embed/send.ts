@@ -1,4 +1,6 @@
-import { fail, type Result, succeed } from "../../utils/result.js";
+import type { ChannelOption } from "#types/embed.js";
+import type { Result } from "#types/result.js";
+import { fail, succeed } from "../../utils/result.js";
 import {
     type APIEmbed,
     ChannelType,
@@ -15,12 +17,6 @@ export const sendMethods = ["bot", "webhook"] as const;
 export type SendMethod = (typeof sendMethods)[number];
 
 type EmbedChannel = TextChannel | NewsChannel;
-
-export interface ChannelOption {
-    id: string;
-    name: string;
-    category: string | null;
-}
 
 const requiredPermissions = {
     bot: {

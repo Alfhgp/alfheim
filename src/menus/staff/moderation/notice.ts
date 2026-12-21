@@ -1,4 +1,5 @@
-import { icon, moderation, type PunishmentNotice, text } from "#functions";
+import { icon, moderation, text } from "#functions";
+import type { PunishmentNotice } from "#types/moderation.js";
 import { brBuilder, createContainer } from "@magicyan/discord";
 import type { MessageCreateOptions } from "discord.js";
 

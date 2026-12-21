@@ -8,12 +8,12 @@ const imageSize = 4096;
 
 const staticExtensions: ImageExtension[] = ["png", "jpg", "webp"];
 
-export interface ImageFormat {
+interface ImageFormat {
     label: string;
     url: string;
 }
 
-export interface ProfileImage {
+interface ProfileImage {
     kind: ImageKind;
     url: string;
     formats: ImageFormat[];

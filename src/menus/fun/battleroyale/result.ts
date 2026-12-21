@@ -1,4 +1,5 @@
-import { type Battle, battleRoyale, icon, text } from "#functions";
+import { battleRoyale, icon, text } from "#functions";
+import type { Battle } from "#types/games.js";
 import { brBuilder, createContainer, limitText, Separator } from "@magicyan/discord";
 import { type MessageCreateOptions, userMention } from "discord.js";
 
@@ -14,7 +15,7 @@ export function battleRoyaleResultMenu<R>(battle: Battle): R {
 
     const title = winner
         ? `## ${icon.trophy} ${userMention(winner.id)} venceu o Battle Royale!`
-        : `## 💀 Ninguém sobreviveu ao Battle Royale`;
+        : `## ${icon.danger} Ninguém sobreviveu ao Battle Royale`;
 
     const container = createContainer(
         constants.colors.success,

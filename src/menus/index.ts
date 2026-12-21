@@ -4,7 +4,8 @@ import { battleRoyaleResultMenu } from "./fun/battleroyale/result.js";
 import { raceLobbyMenu } from "./fun/race/lobby.js";
 import { raceResultMenu } from "./fun/race/result.js";
 import { raceTrackMenu } from "./fun/race/track.js";
-import { rankingMenu } from "./fun/ranking/main.js";
+import { rankingBoardMenu } from "./fun/ranking/board.js";
+import { rankingHomeMenu } from "./fun/ranking/home.js";
 import { aboutMenu } from "./public/about/main.js";
 import { afkNoticeMenu } from "./public/afk/notice.js";
 import { imagesMenu } from "./public/images/main.js";
@@ -29,7 +30,10 @@ export const menus = {
         track: raceTrackMenu,
         result: raceResultMenu,
     },
-    ranking: rankingMenu,
+    ranking: {
+        home: rankingHomeMenu,
+        board: rankingBoardMenu,
+    },
 
     about: aboutMenu,
     afk: {

@@ -1,5 +1,6 @@
 import { db, type WarnRuleType } from "#database";
-import { fail, type Result, succeed } from "../../utils/result.js";
+import type { Result } from "#types/result.js";
+import { fail, succeed } from "../../utils/result.js";
 import { invalidDurationError, parseTimeoutDuration } from "./duration.js";
 import { punishmentInfo } from "./punishments.js";
 

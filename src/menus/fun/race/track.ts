@@ -1,4 +1,4 @@
-import type { Runner } from "#functions";
+import type { Runner } from "#types/games.js";
 import { createTextDisplay, limitText } from "@magicyan/discord";
 import type { MessageCreateOptions } from "discord.js";
 

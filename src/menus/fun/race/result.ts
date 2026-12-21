@@ -1,4 +1,5 @@
-import { type Runner, text } from "#functions";
+import { text } from "#functions";
+import type { Runner } from "#types/games.js";
 import { brBuilder, createContainer, Separator } from "@magicyan/discord";
 import { type MessageCreateOptions, userMention } from "discord.js";
 

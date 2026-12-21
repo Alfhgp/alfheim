@@ -1,4 +1,5 @@
-import { icon, type Race, raceGame } from "#functions";
+import { icon, raceGame } from "#functions";
+import type { Race } from "#types/games.js";
 import { brBuilder, createContainer, createRow, Separator, wrapButtons } from "@magicyan/discord";
 import { ButtonBuilder, ButtonStyle, type InteractionReplyOptions, time, userMention } from "discord.js";
 
