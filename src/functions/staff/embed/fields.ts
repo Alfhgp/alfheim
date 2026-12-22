@@ -1,5 +1,5 @@
+import type { EmbedEditor } from "#types/embed.js";
 import { schemas } from "../../utils/schemas.js";
-import type { EmbedEditor } from "./update.js";
 import { createCheckbox, createLabel, createTextInput } from "@magicyan/discord";
 import { type APIEmbedField, TextInputStyle } from "discord.js";
 import { z } from "zod";

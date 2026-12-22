@@ -1,5 +1,5 @@
+import type { EmbedPart } from "#types/embed.js";
 import { icon } from "../../../utils/emojis.js";
-import type { EmbedPart } from "./part.js";
 import { capitalize, createCheckbox, createLabel, hexToRgb } from "@magicyan/discord";
 import { StringSelectMenuBuilder } from "discord.js";
 import { z } from "zod";

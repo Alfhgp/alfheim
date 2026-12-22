@@ -7,10 +7,6 @@ import { revokePunishment } from "./revoke.js";
 import { addWarnRule, maxWarnRules } from "./rules.js";
 import { fetchPunishTarget } from "./target.js";
 
-export type { PunishmentNotice } from "./apply.js";
-export type { HistoryPage, PunishmentRecord, PunishmentStatus } from "./history.js";
-export type { PunishTarget } from "./target.js";
-
 export const moderation = {
     punishmentInfo,
     settingsPermission,

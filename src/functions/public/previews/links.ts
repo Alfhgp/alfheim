@@ -1,10 +1,7 @@
-import { fail, type Result } from "../../utils/result.js";
+import type { PreviewLink } from "#types/previews.js";
+import type { Result } from "#types/result.js";
+import { fail } from "../../utils/result.js";
 import { Collection } from "discord.js";
-
-export interface PreviewLink {
-    platform: string;
-    url: string;
-}
 
 interface Platform {
     name: string;

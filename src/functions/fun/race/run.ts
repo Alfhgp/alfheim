@@ -1,6 +1,6 @@
+import type { Race, Runner } from "#types/games.js";
 import { discord } from "../../utils/discord.js";
 import { random } from "../../utils/random.js";
-import type { Race, Runner } from "./state.js";
 import type { GuildTextBasedChannel, MessageCreateOptions, MessageEditOptions } from "discord.js";
 import { setTimeout } from "node:timers/promises";
 

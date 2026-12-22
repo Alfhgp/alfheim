@@ -1,6 +1,7 @@
 import { db } from "#database";
+import type { Result } from "#types/result.js";
 import { discord } from "../../utils/discord.js";
-import { fail, type Result, succeed } from "../../utils/result.js";
+import { fail, succeed } from "../../utils/result.js";
 import { checkTarget } from "./permissions.js";
 import { punishmentInfo } from "./punishments.js";
 import type { GuildMember } from "discord.js";

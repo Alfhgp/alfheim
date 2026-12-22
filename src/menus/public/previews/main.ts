@@ -1,4 +1,4 @@
-import type { PreviewLink } from "#functions";
+import type { PreviewLink } from "#types/previews.js";
 import { hyperlink, type InteractionEditReplyOptions } from "discord.js";
 
 export function previewMenu<R>({ platform, url }: PreviewLink): R {

@@ -1,6 +1,6 @@
+import type { EmbedPart } from "#types/embed.js";
 import { icon } from "../../../utils/emojis.js";
 import { schemas } from "../../../utils/schemas.js";
-import type { EmbedPart } from "./part.js";
 import { createLabel, createTextInput } from "@magicyan/discord";
 import { TextInputStyle } from "discord.js";
 import { z } from "zod";

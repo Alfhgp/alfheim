@@ -1,4 +1,5 @@
-import { fail, type Result } from "./result.js";
+import type { Result } from "#types/result.js";
+import { fail } from "./result.js";
 import { z } from "zod";
 
 function parse<Schema extends z.ZodType>(schema: Schema, input: unknown): Result<{ data: z.output<Schema> }> {

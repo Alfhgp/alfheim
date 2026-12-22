@@ -1,32 +1,6 @@
+import type { Battle, LobbyOutcome, Player } from "#types/games.js";
 import { toMs } from "@magicyan/discord";
 import { Collection } from "discord.js";
-
-export interface Player {
-    id: string;
-    username: string;
-    isAlive: boolean;
-    kills: number;
-}
-
-export type LobbyOutcome = "start" | "cancel";
-
-export interface Battle {
-    channelId: string;
-    hostId: string;
-    guildName: string;
-    botName: string;
-    players: Collection<string, Player>;
-    lobbyMessageId?: string;
-    idleTimer?: NodeJS.Timeout;
-    startsAt: Date;
-    isLocked: boolean;
-    outcome: Promise<LobbyOutcome>;
-    settle(outcome: LobbyOutcome): void;
-    log: string[];
-    usedPhrases: Set<string>;
-    events: number;
-    respawns: number;
-}
 
 type BattleOptions = Pick<Battle, "channelId" | "hostId" | "guildName" | "botName">;
 

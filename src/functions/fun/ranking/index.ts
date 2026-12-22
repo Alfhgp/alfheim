@@ -1,12 +1,11 @@
-import { boards, fetchRanking, games, personalCategory, rankingChoices } from "./view.js";
+import { boards, defaultCategory, fetchRanking, games, personalCategory } from "./view.js";
 
-export type { RankingBoard } from "./board.js";
-export type { RankingView, Standing } from "./view.js";
+export type { RankingGame, RankingView } from "./view.js";
 
 export const rankings = {
     games,
     boards,
     personalCategory,
+    defaultCategory,
     fetch: fetchRanking,
-    choices: rankingChoices,
 };

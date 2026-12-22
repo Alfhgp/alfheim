@@ -5,7 +5,7 @@ import { createDefaultEmbed, findTotalLimitError, maxEmbeds, readEmbeds } from "
 import { updateEmbed } from "./update.js";
 
 export type { EmbedPartKey } from "./parts/index.js";
-export type { ChannelOption, SendMethod } from "./send.js";
+export type { SendMethod } from "./send.js";
 
 export const embedBuilder = {
     maxEmbeds,

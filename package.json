@@ -75,6 +75,9 @@
         ],
         "#shared/*": [
             "./build/shared/*"
+        ],
+        "#types/*": [
+            "./build/@types/*"
         ]
     },
     "baseVersion": "1.5.9"

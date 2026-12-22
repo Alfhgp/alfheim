@@ -1,4 +1,5 @@
-import { type Battle, battleRoyale, icon, text } from "#functions";
+import { battleRoyale, icon, text } from "#functions";
+import type { Battle } from "#types/games.js";
 import { brBuilder, createContainer, limitText, Separator } from "@magicyan/discord";
 import type { MessageCreateOptions } from "discord.js";
 

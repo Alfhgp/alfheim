@@ -7,6 +7,7 @@ export function moderationMainMenu<R>(guildName: string): R {
         new ButtonBuilder({
             customId: `/moderation/${area}`,
             label: "Abrir",
+            emoji: icon.arrowr,
             style: ButtonStyle.Secondary,
         });
 

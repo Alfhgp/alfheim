@@ -4,7 +4,8 @@ import { battleRoyaleResultMenu } from "./fun/battleroyale/result.js";
 import { raceLobbyMenu } from "./fun/race/lobby.js";
 import { raceResultMenu } from "./fun/race/result.js";
 import { raceTrackMenu } from "./fun/race/track.js";
-import { rankingMenu } from "./fun/ranking/main.js";
+import { rankingBoardMenu } from "./fun/ranking/board.js";
+import { rankingHomeMenu } from "./fun/ranking/home.js";
 import { aboutMenu } from "./public/about/main.js";
 import { afkNoticeMenu } from "./public/afk/notice.js";
 import { imagesMenu } from "./public/images/main.js";
@@ -17,9 +18,6 @@ import { moderationMainMenu } from "./staff/moderation/main.js";
 import { moderationNoticeMenu } from "./staff/moderation/notice.js";
 import { moderationPunishMenu } from "./staff/moderation/punish.js";
 import { moderationRulesMenu } from "./staff/moderation/rules.js";
-import { settingsGreetingsMenu } from "./staff/settings/greetings.js";
-import { settingsMainMenu } from "./staff/settings/main.js";
-import { settingsGreetingMessageMenu } from "./staff/settings/message.js";
 
 export const menus = {
     battleRoyale: {
@@ -32,7 +30,10 @@ export const menus = {
         track: raceTrackMenu,
         result: raceResultMenu,
     },
-    ranking: rankingMenu,
+    ranking: {
+        home: rankingHomeMenu,
+        board: rankingBoardMenu,
+    },
 
     about: aboutMenu,
     afk: {
@@ -52,10 +53,5 @@ export const menus = {
         rules: moderationRulesMenu,
         history: moderationHistoryMenu,
         notice: moderationNoticeMenu,
-    },
-    settings: {
-        main: settingsMainMenu,
-        greetings: settingsGreetingsMenu,
-        greetingMessage: settingsGreetingMessageMenu,
     },
 };

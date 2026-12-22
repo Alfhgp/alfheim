@@ -1,23 +1,8 @@
-import { db, type PunishmentType, punishmentTypes } from "#database";
+import { db, punishmentTypes } from "#database";
+import type { PunishTarget } from "#types/moderation.js";
 import { discord } from "../../utils/discord.js";
 import { checkPunishment, checkTarget } from "./permissions.js";
 import type { GuildMember } from "discord.js";
-
-interface TargetPunishment {
-    type: PunishmentType;
-    isAvailable: boolean;
-}
-
-export interface PunishTarget {
-    id: string;
-    displayName: string;
-    avatarURL: string;
-    isMember: boolean;
-    activeWarns: number;
-    timeoutEndsAt: Date | null;
-    blockedReason: string | null;
-    punishments: TargetPunishment[];
-}
 
 export async function fetchPunishTarget(moderator: GuildMember, userId: string): Promise<PunishTarget | null> {
     const { guild } = moderator;

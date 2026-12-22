@@ -1,47 +1,14 @@
 import { createCommand } from "#base";
-import { battleRoyale, icon, rankings, res } from "#functions";
+import { battleRoyale, icon, res } from "#functions";
 import { menus } from "#menus";
-import { ApplicationCommandOptionType, ApplicationCommandType } from "discord.js";
+import { ApplicationCommandType } from "discord.js";
 
 createCommand({
     name: "battleroyale",
     description: "Entre na Arena e lute por sua vida!",
     type: ApplicationCommandType.ChatInput,
-    options: [
-        {
-            name: "iniciar",
-            description: "Abra uma partida de Battle Royale neste canal",
-            type: ApplicationCommandOptionType.Subcommand,
-        },
-        {
-            name: "ranking",
-            description: "Veja o ranking global do Battle Royale",
-            type: ApplicationCommandOptionType.Subcommand,
-            options: [
-                {
-                    name: "categoria",
-                    description: "Categoria do ranking (padrão: vitoriosos)",
-                    type: ApplicationCommandOptionType.String,
-                    choices: rankings.choices("battleroyale"),
-                },
-            ],
-        },
-    ],
     async run(interaction) {
-        const { options, channel, guild, user, client } = interaction;
-
-        const subcommand = options.getSubcommand(true);
-
-        if (subcommand === "ranking") {
-            const category = options.getString("categoria") ?? "wins";
-
-            await interaction.deferReply();
-
-            const view = await rankings.fetch("battleroyale", category, user);
-
-            await interaction.editReply(menus.ranking(view));
-            return;
-        }
+        const { channel, guild, user, client } = interaction;
 
         if (!channel) {
             await interaction.reply(res.danger(`${icon.danger} Não é possível iniciar uma batalha neste canal.`));

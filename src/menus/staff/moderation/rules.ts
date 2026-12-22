@@ -1,6 +1,6 @@
 import type { WarnRule } from "#database";
 import { icon, moderation, text } from "#functions";
-import { createNav } from "../../shared.js";
+import { createNav } from "../../nav.js";
 import { brBuilder, createContainer, createRow, Separator } from "@magicyan/discord";
 import { ButtonBuilder, ButtonStyle, type InteractionReplyOptions, StringSelectMenuBuilder } from "discord.js";
 

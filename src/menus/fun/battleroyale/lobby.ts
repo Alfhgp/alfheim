@@ -1,4 +1,5 @@
-import { type Battle, battleRoyale, icon } from "#functions";
+import { battleRoyale, icon } from "#functions";
+import type { Battle } from "#types/games.js";
 import { brBuilder, createContainer, createRow, Separator } from "@magicyan/discord";
 import { ButtonBuilder, ButtonStyle, type InteractionReplyOptions, time, userMention } from "discord.js";
 

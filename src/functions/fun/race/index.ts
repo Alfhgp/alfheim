@@ -14,8 +14,6 @@ import { runRace } from "./run.js";
 import { createRace, endRace, findRace } from "./state.js";
 import { saveStats } from "./stats.js";
 
-export type { Race, Runner } from "./state.js";
-
 export const raceGame = {
     create: createRace,
     find: findRace,

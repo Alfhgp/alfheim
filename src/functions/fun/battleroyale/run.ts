@@ -1,7 +1,8 @@
+import type { Battle, Player } from "#types/games.js";
 import { discord } from "../../utils/discord.js";
 import { random } from "../../utils/random.js";
 import { eventPhrases, killPhrases, respawnPhrase } from "./phrases.js";
-import { alivePlayers, type Battle, deadPlayers, type Player } from "./state.js";
+import { alivePlayers, deadPlayers } from "./state.js";
 import {
     type Collection,
     type GuildTextBasedChannel,

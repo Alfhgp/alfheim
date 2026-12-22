@@ -1,4 +1,5 @@
-import { findRace, type LobbyOutcome, type Race } from "./state.js";
+import type { LobbyOutcome, Race } from "#types/games.js";
+import { findRace } from "./state.js";
 import { withTimeout } from "@magicyan/discord";
 
 export const minRunners = 2;

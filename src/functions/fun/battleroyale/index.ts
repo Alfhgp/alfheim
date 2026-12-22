@@ -3,8 +3,6 @@ import { runBattle } from "./run.js";
 import { alivePlayers, createBattle, deadPlayers, endBattle, findBattle, recentLog } from "./state.js";
 import { saveStats } from "./stats.js";
 
-export type { Battle } from "./state.js";
-
 export const battleRoyale = {
     create: createBattle,
     find: findBattle,

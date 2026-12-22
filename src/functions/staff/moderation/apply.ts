@@ -1,16 +1,11 @@
 import { db, type PunishmentType, type WarnRule } from "#database";
+import type { PunishmentNotice } from "#types/moderation.js";
+import type { Result } from "#types/result.js";
 import { discord } from "../../utils/discord.js";
-import { fail, type Result } from "../../utils/result.js";
+import { fail } from "../../utils/result.js";
 import { checkBotCapability } from "./permissions.js";
 import { limitText } from "@magicyan/discord";
 import type { Guild, MessageCreateOptions, User } from "discord.js";
-
-export interface PunishmentNotice {
-    guildName: string;
-    type: PunishmentType;
-    reason: string;
-    duration?: number;
-}
 
 type NoticeRenderer = (notice: PunishmentNotice) => MessageCreateOptions;
 
@@ -23,12 +18,12 @@ interface PunishmentRequest {
     duration?: number;
 }
 
-export interface AutomaticPunishment {
+interface AutomaticPunishment {
     rule: WarnRule;
     isApplied: boolean;
 }
 
-export type PunishmentResult = Result<{ automatic: AutomaticPunishment | null }>;
+type PunishmentResult = Result<{ automatic: AutomaticPunishment | null }>;
 
 async function enforce({ guild, user, type, reason, duration }: PunishmentRequest): Promise<boolean> {
     const auditReason = limitText(reason, 512);

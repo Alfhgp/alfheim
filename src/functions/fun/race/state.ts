@@ -1,29 +1,7 @@
+import type { LobbyOutcome, Race } from "#types/games.js";
 import { pickAnimals } from "./animals.js";
 import { toMs } from "@magicyan/discord";
 import { Collection } from "discord.js";
-
-export interface Runner {
-    userId: string;
-    username: string;
-    animal: string;
-    progress: number;
-}
-
-export type LobbyOutcome = "start" | "cancel";
-
-export interface Race {
-    channelId: string;
-    hostId: string;
-    maxRunners: number;
-    goal: number;
-    animals: string[];
-    runners: Collection<string, Runner>;
-    lobbyMessageId?: string;
-    startsAt: Date;
-    isLocked: boolean;
-    outcome: Promise<LobbyOutcome>;
-    settle(outcome: LobbyOutcome): void;
-}
 
 type RaceOptions = Pick<Race, "channelId" | "hostId" | "maxRunners" | "goal">;
 

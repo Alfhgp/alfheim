@@ -1,5 +1,6 @@
-import { icon, moderation, type PunishTarget, text } from "#functions";
-import { createNav } from "../../shared.js";
+import { icon, moderation, text } from "#functions";
+import type { PunishTarget } from "#types/moderation.js";
+import { createNav } from "../../nav.js";
 import { brBuilder, createContainer, createRow, createThumbArea, Separator } from "@magicyan/discord";
 import { ButtonBuilder, ButtonStyle, type InteractionReplyOptions, time, UserSelectMenuBuilder } from "discord.js";
 
